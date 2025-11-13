@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Verificación de correo</title>
+    <script>
+        // Obtener el código de verificación del parámetro de URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const oobCode = urlParams.get('oobCode');
+
+        if(oobCode) {
+            // Redirigir automáticamente al link de Firebase
+            const firebaseLink = `https://pucecar-ff3e3.firebaseapp.com/__/auth/action?mode=verifyEmail&oobCode=${oobCode}`;
+            window.location.href = firebaseLink;
+        } else {
+            // Mensaje si no hay código
+            document.addEventListener('DOMContentLoaded', () => {
+                document.body.innerHTML = "<h2>No se encontró el código de verificación.</h2>";
+            });
+        }
+    </script>
+</head>
+<body>
+    <h2>Redirigiendo...</h2>
+</body>
+</html>
